@@ -5,3 +5,9 @@ edition = "2024"
 
 [dependencies]
 godot = { version = "^0.5" }
+
+thiserror = { version = "^2", optional = true }
+
+[features]
+default = []
+settings = ["dep:thiserror"]
