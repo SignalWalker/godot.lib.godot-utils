@@ -1,7 +1,7 @@
 use std::marker::PhantomData;
 
 use godot::{
-    classes::class_macros::private::virtuals::ZipReader::GString,
+    classes::class_macros::private::virtuals::ZipReader::{GString, GodotStringExt},
     meta::{FromGodot, GodotConvert, ToGodot, conv::ByRef, shape::GodotShape},
     obj::GodotClass,
     register::info::{PropertyHint, PropertyHintInfo, PropertyUsageFlags},
@@ -9,6 +9,9 @@ use godot::{
 
 mod resource_loader_ext;
 pub use resource_loader_ext::*;
+
+mod path_extension;
+pub use path_extension::*;
 
 pub struct ResourcePath<Resource> {
     pub path: GString,
@@ -84,19 +87,19 @@ impl<R: GodotClass> std::fmt::Debug for ResourcePath<R> {
 
 impl<R> GodotConvert for ResourcePath<R>
 where
-    R: GodotClass,
+    R: PathExtension,
 {
     type Via = GString;
 
     fn godot_shape() -> godot::meta::shape::GodotShape {
-        let r_name = R::class_id().to_gstring();
+        let hint_string = R::HINT_STRING.to_gstring();
         let var_hint = PropertyHintInfo {
             hint: PropertyHint::FILE,
-            hint_string: r_name.clone(),
+            hint_string: hint_string.clone(),
         };
         let export_hint = PropertyHintInfo {
             hint: var_hint.hint,
-            hint_string: r_name,
+            hint_string,
         };
         GodotShape::Custom {
             variant_type: Self::Via::godot_shape().variant_type(),
