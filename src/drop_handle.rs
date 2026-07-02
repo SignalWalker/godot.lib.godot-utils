@@ -1,9 +1,14 @@
 use godot::signal::ConnectHandle;
 
 /// A [ConnectHandle] that disconnects itself when dropped.
-#[derive(Default)]
 #[repr(transparent)]
 pub struct DropHandle(pub Option<ConnectHandle>);
+
+impl Default for DropHandle {
+    fn default() -> Self {
+        Self::empty()
+    }
+}
 
 impl Drop for DropHandle {
     fn drop(&mut self) {
@@ -20,6 +25,10 @@ impl From<ConnectHandle> for DropHandle {
 impl DropHandle {
     pub const fn new(handle: ConnectHandle) -> Self {
         Self(Some(handle))
+    }
+
+    pub const fn empty() -> Self {
+        Self(None)
     }
 
     pub const fn take(&mut self) -> Option<ConnectHandle> {
