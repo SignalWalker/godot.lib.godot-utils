@@ -9,9 +9,6 @@ use godot::{
     obj::Singleton,
 };
 
-mod resource_path;
-pub use resource_path::*;
-
 mod project_settings_ext;
 pub use project_settings_ext::*;
 

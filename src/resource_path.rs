@@ -1,7 +1,7 @@
 use std::marker::PhantomData;
 
 use godot::{
-    classes::class_macros::private::virtuals::ZipReader::{GString, GodotStringExt},
+    classes::class_macros::private::virtuals::ZipReader::{GString, GodotStringExt, StringName},
     meta::{FromGodot, GodotConvert, ToGodot, conv::ByRef, shape::GodotShape},
     obj::GodotClass,
     register::info::{PropertyHint, PropertyHintInfo, PropertyUsageFlags},
@@ -12,6 +12,9 @@ pub use resource_loader_ext::*;
 
 mod path_extension;
 pub use path_extension::*;
+
+mod variant_ext;
+pub use variant_ext::*;
 
 pub struct ResourcePath<Resource> {
     pub path: GString,
@@ -44,6 +47,24 @@ impl<R> From<GString> for ResourcePath<R> {
 impl<R> From<ResourcePath<R>> for GString {
     fn from(value: ResourcePath<R>) -> Self {
         value.path
+    }
+}
+
+impl<R> From<&StringName> for ResourcePath<R> {
+    fn from(value: &StringName) -> Self {
+        Self::new(GString::from(value))
+    }
+}
+
+impl<R> From<&str> for ResourcePath<R> {
+    fn from(value: &str) -> Self {
+        Self::new(GString::from(value))
+    }
+}
+
+impl<R> From<&String> for ResourcePath<R> {
+    fn from(value: &String) -> Self {
+        Self::new(GString::from(value))
     }
 }
 

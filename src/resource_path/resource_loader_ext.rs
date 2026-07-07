@@ -6,7 +6,7 @@ use godot::{
     obj::{GodotClass, Inherits},
 };
 
-use crate::settings::ResourcePath;
+use crate::ResourcePath;
 
 impl<R> ResourcePath<R> {
     pub fn load(&self, cache_mode: CacheMode) -> Result<Gd<R>, LoadResourcePathError<R>>

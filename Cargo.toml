@@ -10,4 +10,6 @@ thiserror = { version = "^2", optional = true }
 
 [features]
 default = []
-settings = ["dep:thiserror"]
+variant_ext = ["dep:thiserror"]
+resource_path = ["dep:thiserror"]
+settings = ["resource_path", "dep:thiserror"]

@@ -3,8 +3,9 @@ use godot::{
     obj::{GodotClass, Inherits},
 };
 
-use crate::settings::{
-    GetDefinedSettingError, LoadResourcePathError, ResourcePath, SettingDefinition,
+use crate::{
+    resource_path::{LoadResourcePathError, ResourcePath},
+    settings::{GetDefinedSettingError, SettingDefinition},
 };
 
 #[derive(thiserror::Error)]
