@@ -7,9 +7,10 @@ use godot::{
         },
         object::ConnectFlags,
     },
-    meta::ToGodot,
-    obj::{Base, WithUserSignals},
+    meta::{ToGodot, conv::ParamTuple},
+    obj::{Base, WithSignals, WithUserSignals},
     register::{GodotClass, godot_api},
+    signal::TypedSignal,
 };
 
 /// A signal wrapper that receives a signal once and stores the result.
@@ -46,6 +47,14 @@ impl SignalLatch {
             latch_cap.bind_mut().emit(Variant::nil());
         });
         latch
+    }
+
+    pub fn from_typed_signal<Obj, Ps>(signal: &TypedSignal<Obj, Ps>) -> Gd<Self>
+    where
+        Obj: WithSignals,
+        Ps: ParamTuple,
+    {
+        Self::from_signal(signal.to_untyped())
     }
 }
 
